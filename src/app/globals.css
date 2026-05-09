@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Geist+Mono:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Propilo — Paper & Kinetic Design System */
+@layer base {
+  :root {
+    --background: 60 14% 98%;            /* #FCFCFA paper */
+    --foreground: 0 0% 7%;                /* near black ink */
+
+    --card: 60 14% 98%;
+    --card-foreground: 0 0% 7%;
+
+    --popover: 60 14% 98%;
+    --popover-foreground: 0 0% 7%;
+
+    --primary: 0 0% 7%;
+    --primary-foreground: 60 14% 98%;
+
+    --secondary: 60 8% 95%;
+    --secondary-foreground: 0 0% 7%;
+
+    --muted: 60 8% 95%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 60 8% 95%;
+    --accent-foreground: 0 0% 7%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 60 14% 98%;
+
+    --border: 60 5% 90%;                  /* #E5E5E3 thin gray */
+    --input: 60 5% 90%;
+    --ring: 0 0% 7%;
+
+    --radius: 0.25rem;
+
+    /* Iridescent / chrome accents */
+    --iri-1: 220 90% 70%;
+    --iri-2: 320 80% 75%;
+    --iri-3: 45 95% 70%;
+
+    --gradient-iridescent: linear-gradient(
+      120deg,
+      hsl(var(--iri-1) / 0.9) 0%,
+      hsl(var(--iri-2) / 0.9) 45%,
+      hsl(var(--iri-3) / 0.9) 100%
+    );
+    --gradient-chrome: linear-gradient(
+      135deg,
+      #f5f5f3 0%,
+      #d8d8d4 25%,
+      #fafafa 50%,
+      #c8c8c4 75%,
+      #ececea 100%
+    );
+
+    --shadow-paper: 0 1px 0 hsl(var(--border));
+    --shadow-elevated: 0 30px 80px -40px hsl(0 0% 0% / 0.25);
+
+    --transition-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+}
+
+@layer components {
+  .font-serif-display {
+    font-family: 'Fraunces', 'Times New Roman', serif;
+    font-optical-sizing: auto;
+    letter-spacing: -0.03em;
+    font-feature-settings: "ss01", "ss02";
+  }
+  .font-mono-tech {
+    font-family: 'Geist Mono', ui-monospace, monospace;
+  }
+
+  /* Reveal-on-scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1.1s var(--transition-silk), transform 1.1s var(--transition-silk);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Liquid-fill button */
+  .btn-liquid {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: color 0.6s var(--transition-silk), border-color 0.6s var(--transition-silk);
+  }
+  .btn-liquid::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-iridescent);
+    transform: translateY(101%);
+    transition: transform 0.7s var(--transition-silk);
+    z-index: -1;
+  }
+  .btn-liquid:hover::before { transform: translateY(0); }
+  .btn-liquid:hover { color: hsl(var(--background)); border-color: transparent; }
+
+  .btn-liquid-chrome::before { background: var(--gradient-chrome); }
+  .btn-liquid-chrome:hover { color: hsl(var(--foreground)); }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 8.3333% 100%;
+  }
+
+  .cursor-blink::after {
+    content: "▍";
+    margin-left: 4px;
+    animation: blink 1.05s steps(1) infinite;
+    color: hsl(var(--foreground));
+  }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
